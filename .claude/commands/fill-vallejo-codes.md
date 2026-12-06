@@ -13,7 +13,7 @@ MDX記事に書かれたファレホの塗料名に、`docs/vallejo-colors.json`
   "モデルカラー": [{ "code": "70.961", "name": "SKY BLUE" }],
   "ゲームカラー": [{ "code": "72.001", "name": "Dead White" }],
   "メカカラー": [],
-  "メディウム": [{ "code": "70.596", "name": "GRAZE MEDIUM" }],
+  "メディウム": [{ "code": "70.596", "name": "GLAZE MEDIUM" }],
   "プライマー": [{ "code": "73.600", "name": "WHITE" }]
 }
 ```

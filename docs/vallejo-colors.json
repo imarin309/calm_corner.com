@@ -1,19 +1,59 @@
 {
   "モデルカラー": [
-    { "code": "70.925", "name": "BLUE" },
-    { "code": "70.928", "name": "LIGHT FLESH" },
-    { "code": "70.944", "name": "OLD ROSE" },
-    { "code": "70.961", "name": "SKY BLUE" },
-    { "code": "70.974", "name": "GREEN SKY" }
+    {
+      "code": "70.925",
+      "name": "BLUE"
+    },
+    {
+      "code": "70.928",
+      "name": "LIGHT FLESH"
+    },
+    {
+      "code": "70.944",
+      "name": "OLD ROSE"
+    },
+    {
+      "code": "70.961",
+      "name": "SKY BLUE"
+    },
+    {
+      "code": "70.974",
+      "name": "GREEN SKY"
+    }
   ],
   "ゲームカラー": [
-    { "code": "72.001", "name": "Dead White" },
-    { "code": "72.010", "name": "Bloody Red" },
-    { "code": "72.061", "name": "Black" },
-    { "code": "72.115", "name": "Grunge Brown" },
-    { "code": "72.025", "name": "Foul Green" }
+    {
+      "code": "72.001",
+      "name": "Dead White"
+    },
+    {
+      "code": "72.010",
+      "name": "Bloody Red"
+    },
+    {
+      "code": "72.025",
+      "name": "Foul Green"
+    },
+    {
+      "code": "72.051",
+      "name": "Black"
+    },
+    {
+      "code": "72.115",
+      "name": "Grunge Brown"
+    }
   ],
   "メカカラー": [],
-  "メディウム": [{ "code": "70.596", "name": "GRAZE MEDIUM" }],
-  "プライマー": [{ "code": "73.600", "name": "WHITE" }]
+  "メディウム": [
+    {
+      "code": "70.596",
+      "name": "GLAZE MEDIUM"
+    }
+  ],
+  "プライマー": [
+    {
+      "code": "73.600",
+      "name": "WHITE"
+    }
+  ]
 }
