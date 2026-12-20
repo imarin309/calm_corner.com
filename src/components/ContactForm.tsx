@@ -16,7 +16,7 @@ const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "";
 const CONTACT_API_URL =
   process.env.NEXT_PUBLIC_CONTACT_API_URL ?? "https://api.calm-corner.com";
 
-type SubmitState = "idle" | "submitting" | "success" | "error";
+type SubmitState = "idle" | "submitting" | "success" | "unverified" | "error";
 
 const fieldClassName =
   "border-b border-ink-muted bg-transparent py-2.5 text-base text-ink transition-colors focus:border-accent";
@@ -94,7 +94,7 @@ export default function ContactForm() {
 
     const turnstileToken = getField("cf-turnstile-response");
     if (!turnstileToken) {
-      setState("error");
+      setState("unverified");
       return;
     }
 
@@ -136,7 +136,12 @@ export default function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex max-w-2xl flex-col gap-10">
+    <form
+      // ハイドレーション前に送信されても、入力内容が URL に残らないようにする
+      method="post"
+      onSubmit={handleSubmit}
+      className="flex max-w-2xl flex-col gap-10"
+    >
       <Field label="お名前（ハンドルネーム可）" name="name" maxLength={100} />
       <Field
         label="メールアドレス"
@@ -160,6 +165,14 @@ export default function ContactForm() {
         onReady={renderTurnstileWidget}
       />
       <div ref={turnstileContainerRef} />
+
+      {state === "unverified" && (
+        <p role="alert" className="text-sm text-caution">
+          認証が完了していません。
+          <br />
+          認証の完了を確認してから、もう一度送信してください。
+        </p>
+      )}
 
       {state === "error" && (
         <p role="alert" className="text-sm text-caution">

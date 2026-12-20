@@ -99,12 +99,20 @@ describe("ContactForm", () => {
     ).toBe("はじめまして");
   });
 
-  it("Turnstile のトークンがなければ送信しない", async () => {
+  it("Turnstile のトークンがなければ送信せず、認証の完了を促す", async () => {
     stubTurnstile("");
     render(<ContactForm />);
     fillAndSubmit();
 
-    expect(await screen.findByRole("alert")).toBeTruthy();
+    expect((await screen.findByRole("alert")).textContent).toContain(
+      "認証が完了していません。",
+    );
     expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("ハイドレーション前に送信されても、入力内容を URL に含めない", () => {
+    const { container } = render(<ContactForm />);
+
+    expect(container.querySelector("form")?.method).toBe("post");
   });
 });
