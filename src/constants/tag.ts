@@ -18,6 +18,7 @@ export const tags: Tag[] = [
   { slug: "megaromaria", name: "メガロマリア" },
   { slug: "howto", name: "HowTo" },
   { slug: "poem", name: "ポエム" },
+  { slug: "retrospective", name: "振り返り" },
 ];
 
 export function getAllTags(): Tag[] {
